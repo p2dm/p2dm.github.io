@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<!--
+ * Astrorix Academic Project Page Template
+ * https://github.com/astrorix
+ *
+ * Free to use and modify. Credit appreciated.
+ * Based on the original Academic Project Page Template by Eliahu Horwitz.
+ -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="PDM: Improved Adversarial Imitation Learning for Legged Robots via Parallel-Policy Distribution Matching">
+  <meta property="og:title"
+    content="PDM: Improved Adversarial Imitation Learning for Legged Robots via Parallel-Policy Distribution Matching" />
+  <meta property="og:description"
+    content="PDM concurrently trains a tracking policy and a downstream task policy from scratch and trains the discriminator on stochastic rollouts of both, which helps mitigate early discriminator saturation." />
+  <meta property="og:url" content="URL OF THE WEBSITE" />
+  <meta property="og:image" content="static/images/cover.png" />
+  <meta name="twitter:title"
+    content="PDM: Improved Adversarial Imitation Learning for Legged Robots via Parallel-Policy Distribution Matching">
+  <meta name="twitter:description"
+    content="PDM concurrently trains a tracking policy and a downstream task policy from scratch and trains the discriminator on stochastic rollouts of both, which helps mitigate early discriminator saturation.">
+  <meta name="twitter:image" content="static/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords"
+    content="Adversarial Imitation Learning, Distribution Matching, Legged Robot, Multi-task Reinforcement Learning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>PDM: Parallel-Policy Distribution Matching</title>
+  <link rel="icon" type="image/png" href="static/images/favicon.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+
+  <!-- Cover: concept diagram (paper Fig. 1) -->
+  <section class="hero cover-hero">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title cover-acronym">PDM</h1>
+        <img src="static/images/figures/fig1_concept.png" alt="Concept of PDM" class="cover-image">
+        <p class="cover-caption">
+          The tracking reward moves the expert state distribution toward the reference state distribution, while
+          distribution matching draws the state distribution of the downstream task policy toward the evolving
+          expert state distribution over the training iterations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero" id="paper-info">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><b>PDM</b>: Improved Adversarial Imitation Learning for Legged
+              Robots via <b>P</b>arallel-Policy <b>D</b>istribution <b>M</b>atching</h1>
+            <div class="is-size-5 publication-authors">
+
+              <span class="author-block">
+                <b><a href="https://github.com/Holmes1204" target="_blank">Jiahui Zhang</a></b><sup>1,*</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://www.linkedin.com/in/zeren-luo-4077051a6" target="_blank">Zeren Luo</a><sup>1,*</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://github.com/leonardHYM" target="_blank">Yimin Han</a><sup>1,*</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://shieldkeke.github.io/" target="_blank">Yeke Chen</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://github.com/kiterunner347" target="_blank">Shihao Dong</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://github.com/HIT-ZhaoLiu" target="_blank">Liu Zhao</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="#">Yudong Zhao</a><sup>2</sup>,
+              </span>
+              <span class="author-block">
+                <a href="#">Annan Tang</a><sup>2</sup>, and
+              </span>
+              <span class="author-block">
+                <a href="https://arclab.hku.hk/PengLu.html" target="_blank">Peng Lu</a><sup>1,†</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors" style="margin-top: 15px; margin-bottom: 20px;">
+              <span class="author-block"><sup>1</sup>The University of Hong Kong</span>
+              <span class="author-block" style="margin-left: 20px;"><sup>2</sup>EngineAI</span>
+            </div>
+
+            <div class="is-flex is-justify-content-center is-align-items-center"
+              style="gap: 20px; margin-top: 25px; margin-bottom: 20px; flex-wrap: wrap;">
+              <img src="static/images/HKU_English_logo.png" alt="HKU" style="height: 65px; object-fit: contain;">
+              <img src="static/images/EngineAI_Logo.png" alt="EngineAI" style="height: 45px; object-fit: contain;">
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="eql-cntrb"><small><sup>*</sup>Equal contribution</small></span>
+              <span class="eql-cntrb"><small><sup>†</sup>Corresponding author</small></span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2611.37622" target="_blank" rel="noopener"
+                    class="external-link button is-medium is-rounded is-dark" style="margin-top: 15px;">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="#video" class="external-link button is-medium is-rounded is-dark" style="margin-top: 15px;">
+                    <span class="icon">
+                      <i class="fas fa-play-circle"></i>
+                    </span>
+                    <span>Video</span>
+                  </a>
+                </span>
+
+                <!-- TODO: replace href with the code repository once released -->
+                <span class="link-block">
+                  <a href="#" class="external-link button is-medium is-rounded is-dark" style="margin-top: 15px;">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code (Coming Soon)</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Overview video: pdm-video/pdm-motion-cards-sharp-4k.mp4, re-encoded to 1080p for the web -->
+  <section class="section hero is-light section-spacing" id="video">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column content-card shadow-card">
+          <h2 class="title is-3" style="margin-bottom: 25px;">Video</h2>
+          <div class="overview-video">
+            <video poster="static/images/posters/overview.jpg" controls playsinline preload="metadata" width="100%">
+              <source src="static/videos/pdm_overview.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="has-text-centered is-size-6 mt-3 img-caption">
+            Introduction to PDM (method and simulation results), followed by the hardware demonstrations. Sound on.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section hero section-spacing">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column content-card shadow-card">
+          <h2 class="title is-3" style="margin-bottom: 25px;">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Adversarial imitation learning enables agents to acquire skills from expert demonstrations, but early
+              discriminator saturation can leave policies with uninformative rewards. We introduce Parallel-Policy
+              Distribution Matching (PDM), a multi-task reinforcement learning framework with separate tracking and
+              downstream policies. Both policies are trained concurrently from scratch with distinct tracking and
+              task objectives. The tracking policy follows reference motions and generates physically feasible
+              trajectories online. Stochastic rollouts from both policies provide samples for discriminator training.
+              We couple the policies through occupancy-measure matching and derive discriminator-based matching
+              rewards for both. Simulation experiments show that the generated trajectories improve downstream
+              tracking accuracy and that stochastic training samples help mitigate early discriminator saturation.
+              In real-world experiments, the downstream policy preserved the desired motion style during locomotion,
+              recovered from disturbances, climbed obstacles of varying heights, and executed a flip on command.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="hero is-small is-light section-spacing">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths content-card shadow-card">
+            <div class="columns has-text-left">
+              <h2 class="title is-3" style="margin-bottom: 25px;">Motivation</h2>
+            </div>
+            <div class="content has-text-justified">
+              <p>
+                In adversarial imitation, a discriminator separates reference transitions from policy transitions, and
+                its logit serves as the style reward. Reference motions usually come from kinematic retargeting,
+                which introduces artifacts such as foot sliding, ground penetration, and actuation-limit violations.
+                The discriminator exploits these artifacts, so the logits separate early and the style reward becomes
+                uninformative. This failure mode is known as <i>early discriminator saturation</i>.
+              </p>
+            </div>
+            <div class="columns has-text-left">
+              <h2 class="title is-3" style="margin-top: 30px; margin-bottom: 25px;">Key Idea</h2>
+            </div>
+            <div class="content has-text-justified">
+              <p>
+                PDM replaces the fixed reference dataset with rollouts from a tracking expert trained concurrently with
+                the downstream policy. These samples are physically realizable and evolve with the expert, and
+                stochastic sampling of both policies keeps the discriminator from overfitting, which mitigates early
+                saturation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="hero is-small section-spacing">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths content-card shadow-card">
+            <div class="columns has-text-left">
+              <h2 class="title is-3" style="margin-bottom: 25px;">Method</h2>
+            </div>
+            <img src="static/images/figures/fig2_overview.png" alt="Overview of PDM" class="styled-image">
+            <div class="content has-text-left">
+              <ul class="method-list">
+                <li><b>Two policies, one simulator.</b> The expert policy \(\pi_E\) and the downstream task
+                  policy \(\pi_D\) share the robot's dynamics and action space, but keep separate rewards and PPO
+                  updates. Both are trained from scratch at the same time.</li>
+                <li><b>Expert: tracking.</b> \(\pi_E\) follows the reference motion with a dense tracking reward.
+                  Its rollouts contain only states that the simulated robot actually reached.</li>
+                <li><b>Discriminator: one for both.</b> Stochastic rollouts of both policies train a single
+                  discriminator \(D_\varphi\) to tell the expert states from the downstream states.</li>
+                <li><b>Objectives: return + KL regularizer.</b> Each policy maximizes its own expected return
+                  while a KL term keeps its state distribution close to that of the other policy. The
+                  discriminator logit estimates this KL term as a distribution-matching reward:</li>
+              </ul>
+            </div>
+            <div class="content has-text-centered equation-block">
+              \[
+              \max_{\pi_E}\;
+              \mathbb{E}_{\tau_E\sim\pi_E}\!\left[\sum_{t=0}^{\infty}\gamma_E^t\, r_t^{\mathrm{track}}\right]
+              - \beta_E\,\mathrm{KL}\!\left(\rho_E \,\Vert\, \rho_D\right),
+              \qquad
+              \max_{\pi_D}\;
+              \mathbb{E}_{\tau_D\sim\pi_D}\!\left[\sum_{t=0}^{\infty}\gamma_D^t\, r_t^{\mathrm{task}}\right]
+              - \beta_D\,\mathrm{KL}\!\left(\rho_D \,\Vert\, \rho_E\right).
+              \]
+            </div>
+            <div class="content has-text-left">
+              The return term determines <i>what</i> each policy should accomplish, and the KL term regularizes
+              <i>how</i> it executes the behavior. Only the downstream policy is deployed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="hero is-small is-light section-spacing">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths content-card shadow-card">
+            <div class="columns has-text-left">
+              <h2 class="title is-3" style="margin-bottom: 25px;">Simulation Results</h2>
+            </div>
+            <div class="content has-text-justified">
+              <p>
+                We evaluate single-clip motion imitation on 12 motion clips across three platforms (Humanoid, G1, and
+                Go2) and compare PDM with two adversarial baselines implemented in MimicKit:
+              </p>
+              <ul>
+                <li><b>AMP</b> uses the kinematically retargeted clip as its fixed expert dataset.</li>
+                <li><b>AMP-Rollout</b> is a GAIL-style (collect-then-imitate) variant of AMP: a DeepMimic tracking
+                  policy is trained first and executed once, and this single robot-executable rollout is the fixed
+                  expert dataset.</li>
+                <li><b>PDM (Ours)</b> trains the tracking and downstream policies concurrently; part of the latest
+                  expert rollout replaces the expert data at each refresh.</li>
+              </ul>
+              <p>
+                The comparison examines two factors: AMP uses kinematically retargeted expert data, whereas AMP-Rollout and
+                PDM use expert data executed by the robot; AMP-Rollout records the expert motion with deterministic
+                action sampling, whereas PDM generates expert rollouts online with stochastic action sampling. Each
+                configuration is trained with three random seeds.
+              </p>
+            </div>
+
+            <h3 class="title is-4 has-text-left" style="margin-top: 30px;">Simulation videos</h3>
+            <div class="content has-text-justified">
+              <p>Downstream policies of PDM on the Humanoid and G1 motion clips, trained with only the
+                distribution-matching reward.</p>
+            </div>
+            <div class="columns is-multiline is-mobile sim-grid">
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-humanoid-walk.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-humanoid-walk.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-humanoid-run.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-humanoid-run.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-humanoid-cartwheel.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-humanoid-cartwheel.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-humanoid-kick-combo.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-humanoid-kick-combo.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-humanoid-spin-kick.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-humanoid-spin-kick.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-g1-walk.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-g1-walk.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-g1-run.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-g1-run.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-g1-cartwheel.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-g1-cartwheel.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-g1-kick-combo.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-g1-kick-combo.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-fifth-tablet sim-item">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/simulation-g1-spin-kick.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/simulation-g1-spin-kick.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="title is-4 has-text-left" style="margin-top: 30px;">Tracking accuracy</h3>
+            <img src="static/images/figures/fig4_trade_off.png" alt="Tracking error versus logit gap"
+              class="styled-image">
+            <div class="content has-text-justified">
+              <p>
+                <b>Tracking position error versus the symmetric-KL logit-gap diagnostic</b> for AMP, AMP-Rollout, and PDM
+                (Ours) on 12 motion clips across three platforms after about 2 billion training samples. The horizontal
+                axes use logarithmic scales. PDM achieved lower tracking error than AMP on 7 of the 12 clips, and
+                AMP-Rollout on 6 of the 12. Both reduced the error most on Cartwheel and Kick Combo, where AMP-Rollout
+                was the most accurate but requires a separate tracking-policy training stage; on Run and Walk, the
+                retargeted trajectories were already within the robot's capabilities and executable references helped
+                little. PDM yielded the smallest logit gap on all 12 clips, consistent with stronger distribution
+                matching. Because each policy is trained against its own discriminator, this gap is only a relaxed
+                comparison across methods.
+              </p>
+            </div>
+
+            <h3 class="title is-4 has-text-left" style="margin-top: 30px;">Discriminator logits without early
+              saturation</h3>
+            <img src="static/images/figures/fig5_training_logits.png" alt="Discriminator logits during training"
+              class="styled-image">
+            <div class="content has-text-justified">
+              <p>
+                <b>Demo (solid) and agent (dashed) discriminator logits</b> of AMP, AMP-Rollout, and PDM during
+                training on each motion clip. With the AMP baselines, the demo and agent logits stay separated,
+                indicating early saturation. In PDM, the logits approach equilibrium as both policies generate
+                evolving samples for discriminator training.
+              </p>
+            </div>
+            <div class="finding-box has-text-left">
+              <p class="finding-title">The biggest change is in the discriminator logits, and why</p>
+              <ul>
+                <li><b>Change:</b> with AMP and AMP-Rollout, the demo and agent logits stay on opposite sides and
+                  saturate early. With PDM, the expert and downstream logits approach the equilibrium value implied by
+                  the discriminator loss.</li>
+                <li><b>Reason 1, stochastic rollouts (the main factor):</b> action noise in both policies' rollouts
+                  increases the overlap between the expert and downstream distributions and the diversity of the
+                  expert samples. This prevents the discriminator from overfitting to the expert samples. When the
+                  same expert checkpoint samples deterministically, the logits diverge as in standard AMP; from
+                  \(\sigma = 0.01\) to \(0.05\), they stabilize progressively closer to zero.</li>
+                <li><b>Reason 2, no shortcut features:</b> saturation occurs when the discriminator relies on a few
+                  features that readily separate the two sample sets. With deterministic rollouts, the SHAP importance shows
+                  sharp peaks; with more action noise, it becomes lower and more evenly distributed across features.</li>
+                <li><b>Reason 3, a target that evolves with the robot:</b> both sample sets come from policies that
+                  use the same robot model and physics simulator, and the expert distribution updates during
+                  training, so the discriminator compares two current policy distributions instead of a fixed
+                  dataset. Physically feasible trajectories alone, as in AMP-Rollout, only slightly reduced the logit
+                  gap.</li>
+              </ul>
+            </div>
+            <h3 class="title is-4 has-text-left" style="margin-top: 30px;">State-transition distributions</h3>
+            <div class="columns is-vcentered">
+              <div class="column is-half">
+                <div class="content has-text-justified">
+                  <p>
+                    <b>UMAP of the state transitions</b> of the PDM expert and downstream policies during training on
+                    the G1&ndash;Run clip. (a), (b) Expert and downstream samples at iterations 500, 1k, 2k, 5k, and
+                    40k, together with the reference motion (Demo). (c)&ndash;(f) Samples of both policies and of the
+                    reference motion at iterations 500, 1k, 2k, and 5k. The distributions of the two policies move
+                    closer during training, while the tracking reward guides the expert toward the reference
+                    transitions; using only the matching reward, the downstream policy follows the evolving expert
+                    distribution and eventually reproduces the reference trajectory.
+                  </p>
+                </div>
+              </div>
+              <div class="column is-half">
+                <img src="static/images/figures/fig6_umap_g1_run_single.png" alt="UMAP projections of state transitions"
+                  class="styled-image">
+              </div>
+            </div>
+
+            <h3 class="title is-4 has-text-left" style="margin-top: 30px;">Stochastic action noise</h3>
+            <div class="columns is-vcentered">
+              <div class="column is-half">
+                <img src="static/images/figures/fig7_resume_logits.png" alt="Logits and loss for different action noise levels"
+                  class="styled-image">
+              </div>
+              <div class="column is-half">
+                <div class="content has-text-justified">
+                  <p>
+                    <b>(a) Demo (solid) and agent (dashed) discriminator logits and (b) discriminator loss</b> of PDM
+                    when the expert resumes from the same 20k-iteration checkpoint and samples actions with standard
+                    deviation \(\sigma \in \{0, 0.01, 0.02, 0.03, 0.05, 0.1\}\); \(\sigma = 0\) is deterministic
+                    sampling. The 0.05 (scratch) curve is an expert trained from scratch with \(\sigma = 0.05\).
+                    With deterministic sampling, the logits first approach equilibrium, then diverge before
+                    stabilizing, as in standard AMP. From \(\sigma = 0.01\) to \(0.05\), the logits stabilize
+                    progressively closer to zero and the loss reaches higher plateaus; both \(\sigma = 0.05\) runs
+                    end near a loss of 0.69 regardless of expert initialization.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <img src="static/images/figures/fig8_action_noise.png" alt="Effect of the expert action noise"
+              class="styled-image">
+            <div class="content has-text-justified">
+              <p>
+                <b>Effect of the expert's action standard deviation \(\sigma\)</b> on the G1&ndash;Run clip.
+                (a)&ndash;(f) PCA projections of the state occupancy of rollouts from the same expert, overlaid on the
+                reference motion (Demo). (g)&ndash;(l) Absolute SHAP importance of the discriminator input features
+                over the horizon. (m) Success rate of the expert. (n) Final tracking error of the downstream policy.
+                As \(\sigma\) increases, the expert covers more of the state space around the reference and the SHAP
+                importance spreads more evenly across features up to \(\sigma = 0.05\). The expert success rate
+                declines, with no successful tracking at \(\sigma \geq 0.1\), and the downstream tracking error is
+                lowest at \(\sigma = 0.03\). Even a well-trained expert can limit matching performance if its samples
+                are generated deterministically.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="hero is-small section-spacing">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths content-card shadow-card">
+            <div class="columns has-text-left">
+              <h2 class="title is-3" style="margin-bottom: 25px;">Real-World Experiments</h2>
+            </div>
+            <h3 class="title is-5 has-text-left rw-group">Flat-ground locomotion</h3>
+            <h4 class="title is-6 has-text-left rw-subgroup">Walking</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-flat-ground-locomotion-01.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-flat-ground-locomotion-01.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-flat-ground-locomotion-02.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-flat-ground-locomotion-02.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-flat-ground-locomotion-07.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-flat-ground-locomotion-07.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-flat-ground-locomotion-08.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-flat-ground-locomotion-08.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-flat-ground-locomotion-09.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-flat-ground-locomotion-09.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-flat-ground-locomotion-11.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-flat-ground-locomotion-11.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h4 class="title is-6 has-text-left rw-subgroup">Turning</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-turning-locomotion-01.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-turning-locomotion-01.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/01-turning-locomotion-02.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/01-turning-locomotion-02.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h4 class="title is-6 has-text-left rw-subgroup">Crawling</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/03-crawling-02.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/03-crawling-02.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/03-crawling-03.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/03-crawling-03.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h4 class="title is-6 has-text-left rw-subgroup">Two-leg jumping</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/04-jumping-01.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/04-jumping-01.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/04-jumping-03.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/04-jumping-03.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/04-jumping-04.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/04-jumping-04.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/04-jumping-05.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/04-jumping-05.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h3 class="title is-5 has-text-left rw-group">Blind stair locomotion and box climbing</h3>
+            <h4 class="title is-6 has-text-left rw-subgroup">Blind stair locomotion</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/05-blind-locomotion-01.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/05-blind-locomotion-01.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/05-blind-locomotion-02.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/05-blind-locomotion-02.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/05-blind-locomotion-04.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/05-blind-locomotion-04.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/05-blind-locomotion-06.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/05-blind-locomotion-06.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/05-blind-locomotion-07.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/05-blind-locomotion-07.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/05-blind-locomotion-09.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/05-blind-locomotion-09.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h4 class="title is-6 has-text-left rw-subgroup">Box climbing</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/06-low-climb.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/06-low-climb.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/06-high-climb.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/06-high-climb.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/06-box-climb.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/06-box-climb.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h3 class="title is-5 has-text-left rw-group">Get-up and push recovery</h3>
+            <h4 class="title is-6 has-text-left rw-subgroup">Get-up</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/07-get-up-01.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/07-get-up-01.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/07-get-up-02.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/07-get-up-02.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/07-get-up-03.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/07-get-up-03.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/07-get-up-04.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/07-get-up-04.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h4 class="title is-6 has-text-left rw-subgroup">Push recovery</h4>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/08-push-recovery-01.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/08-push-recovery-01.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/08-push-recovery-02.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/08-push-recovery-02.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/08-push-recovery-03.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/08-push-recovery-03.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-half-mobile is-one-third-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/08-push-recovery-05.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/08-push-recovery-05.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+            <h3 class="title is-5 has-text-left rw-group">Forward flip</h3>
+            <div class="columns is-multiline is-mobile rw-grid">
+              <div class="column is-full-mobile is-half-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/09-flip.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/09-flip.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="column is-full-mobile is-half-tablet rw-clip">
+                <div class="video-container">
+                  <video class="autoplay-inview" poster="static/images/posters/motion/09-flip-0-25x-replay.jpg" muted loop playsinline preload="none">
+                    <source src="static/videos/motion/09-flip-0-25x-replay.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/astrorix" target="_blank">Astrorix Academic
+                Project Page Template</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var vids = document.querySelectorAll('video.autoplay-inview');
+      if (!('IntersectionObserver' in window)) { return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) { p.catch(function () {}); } }
+          else { e.target.pause(); }
+        });
+      }, { threshold: 0.25 });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
+</body>
+
+</html>
